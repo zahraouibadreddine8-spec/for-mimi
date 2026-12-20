@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Sky Full of Reasons — For Malak</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Font Families */
+        .font-serif-romantic {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+        .font-ui {
+            font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* Deep Twilight-to-Midnight Sky Background */
+        body {
+            background: linear-gradient(160deg, #0b0d26 0%, #1b1642 52%, #2d1b4e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fdf6ec;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Soft Pastel Nebula / Aurora Glows */
+        .nebula-1 {
+            background: radial-gradient(circle, rgba(244, 143, 177, 0.14) 0%, rgba(156, 39, 176, 0.05) 45%, transparent 70%);
+            animation: nebulaDrift 18s ease-in-out infinite alternate;
+        }
+        .nebula-2 {
+            background: radial-gradient(circle, rgba(129, 140, 248, 0.14) 0%, rgba(56, 189, 248, 0.04) 45%, transparent 70%);
+            animation: nebulaDrift 22s ease-in-out infinite alternate-reverse;
+        }
+        .nebula-3 {
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.08) 0%, transparent 65%);
+            animation: nebulaDrift 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes nebulaDrift {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+            100% { transform: translate(25px, -20px) scale(1.12); opacity: 1; }
+        }
+
+        /* Gentle Floating Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        /* Crescent Moon Glow */
+        .moon-glow {
+            filter: drop-shadow(0 0 18px rgba(254, 240, 138, 0.45)) drop-shadow(0 0 40px rgba(251, 191, 36, 0.2));
+        }
+
+        /* Glassmorphic Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        /* Warm Rose-Gold / Amber Button */
+        .btn-rosegold {
+            background: linear-gradient(135deg, #f6ad55 0%, #ed64a6 55%, #d53f8c 100%);
+            box-shadow: 0 6px 24px rgba(237, 100, 166, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .btn-rosegold:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 10px 30px rgba(237, 100, 166, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+        }
+        .btn-rosegold:active {
+            transform: scale(0.97);
+        }
+
+        /* Interactive Constellation Star */
+        .star-node {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            min-width: 64px;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 30;
+        }
+        .star-node:hover {
+            transform: translate(-50%, -50%) scale(1.18);
+        }
+        .star-node:active {
+            transform: translate(-50%, -50%) scale(0.95);
+        }
+        .star-pulse-ring {
+            animation: starPulse 2.4s ease-out infinite;
+        }
+        @keyframes starPulse {
+            0% { transform: scale(0.85); opacity: 0.75; }
+            70% { transform: scale(1.7); opacity: 0; }
+            100% { transform: scale(1.7); opacity: 0; }
+        }
+        .star-lit .star-core {
+            filter: drop-shadow(0 0 12px #fde047) drop-shadow(0 0 26px #f59e0b);
+            transform: scale(1.22);
+        }
+        .star-lit .star-pulse-ring {
+            animation: none;
+            opacity: 0;
+        }
+
+        /* Constellation Line Draw Animation */
+        .constellation-line {
+            stroke-dasharray: 400;
+            stroke-dashoffset: 400;
+            transition: stroke-dashoffset 1.1s ease-out, opacity 0.6s ease;
+        }
+        .constellation-line.drawn {
+            stroke-dashoffset: 0;
+            opacity: 1;
+        }
+
+        /* Stage Transitions */
+        .stage {
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+        .stage-hidden {
+            opacity: 0;
+            pointer-events: none !important;
+            transform: translateY(14px) scale(0.98);
+        }
+        .stage-visible {
+            opacity: 1;
+            pointer-events: auto !important;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Wax-Sealed Envelope Styles */
+        .envelope-wrapper {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .envelope-body {
+            position: relative;
+            width: 280px;
+            height: 185px;
+            background: linear-gradient(145deg, #fdf6e9 0%, #f3e4cc 100%);
+            border-radius: 12px;
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45), 0 0 35px rgba(251, 191, 36, 0.2);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .envelope-wrapper:hover .envelope-body {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5), 0 0 45px rgba(251, 191, 36, 0.35);
+        }
+        /* Envelope Bottom & Side Flaps */
+        .envelope-flap-left {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #f6ead4 0%, #ebd8b8 100%);
+            clip-path: polygon(0 0, 52% 52%, 0 100%);
+            border-radius: 12px 0 0 12px;
+        }
+        .envelope-flap-right {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(225deg, #f6ead4 0%, #ebd8b8 100%);
+            clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+            border-radius: 0 12px 12px 0;
+        }
+        .envelope-flap-bottom {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, #e8d3b0 0%, #f8eedc 100%);
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+            border-radius: 0 0 12px 12px;
+        }
+        /* Top Flap (Animated on open) */
+        .envelope-flap-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #fffaf0 0%, #efe0c6 100%);
+            clip-path: polygon(0 0, 50% 58%, 100% 0);
+            border-radius: 12px 12px 0 0;
+            transform-origin: top center;
+            transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 4;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.12));
+        }
+        .envelope-opened .envelope-flap-top {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        /* Crimson Wax Seal */
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #e53e3e 0%, #9b2c2c 65%, #742a2a 100%);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.3), inset 0 -3px 6px rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 6;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .wax-seal::after {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border-radius: 50%;
+            border: 1px solid rgba(254, 215, 215, 0.35);
+        }
+        .envelope-opened .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+        }
+
+        /* Textured Warm Cream Stationery Letter */
+        .stationery-paper {
+            background-color: #fcf7ec;
+            background-image:
+                radial-gradient(rgba(180, 150, 110, 0.08) 1px, transparent 0),
+                linear-gradient(180deg, #fffdf7 0%, #f9f0df 100%);
+            background-size: 20px 20px, 100% 100%;
+            color: #3a2d28;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5), 0 0 45px rgba(251, 191, 36, 0.22);
+            border: 1px solid rgba(214, 191, 156, 0.65);
+        }
+
+        /* Subtle fade-in-up for letter */
+        @keyframes letterReveal {
+            0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-letter-reveal {
+            animation: letterReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="font-ui relative select-none overflow-x-hidden">
+
+    <!-- Ambient Nebula / Aurora Glows -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="nebula-1 absolute -top-24 -left-24 w-96 h-96 md:w-[34rem] md:h-[34rem] rounded-full"></div>
+        <div class="nebula-2 absolute top-1/3 -right-24 w-80 h-80 md:w-[32rem] md:h-[32rem] rounded-full"></div>
+        <div class="nebula-3 absolute -bottom-24 left-1/4 w-96 h-96 rounded-full"></div>
+    </div>
+
+    <!-- Animated Night Sky Canvas (Twinkling Stars, Shooting Stars & Sparkles) -->
+    <canvas id="skyCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Glowing Crescent Moon (Upper Left so Music Toggle has clear space on Upper Right) -->
+    <div class="fixed top-5 left-5 sm:top-9 sm:left-10 pointer-events-none z-10 moon-glow">
+        <svg class="w-12 h-12 sm:w-16 sm:h-16 text-amber-100" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+            <path d="M62.5 14.5C43.2 14.5 27.5 30.2 27.5 49.5C27.5 68.8 43.2 84.5 62.5 84.5C70.1 84.5 77.1 82.1 82.8 78C76.2 80.2 69.1 80.5 62.1 78.4C46.5 73.7 37.6 57.2 42.3 41.6C45.3 31.6 53.2 24.1 62.8 21.4C67.4 20.1 72.1 20 76.6 20.9C72.4 16.9 67.7 14.5 62.5 14.5Z"/>
+        </svg>
+    </div>
+
+    <!-- Floating Music On/Off Toggle Button (Top Right) -->
+    <button id="musicToggleBtn"
+            type="button"
+            aria-label="Toggle background music"
+            class="fixed top-5 right-5 sm:top-7 sm:right-8 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-amber-100 text-xs sm:text-sm font-medium shadow-lg transition-all cursor-pointer">
+        <span id="musicIcon" class="text-base leading-none">🎵</span>
+        <span id="musicLabel">Music: Off</span>
+    </button>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 1: THE PLAYFUL PROMPT                               -->
+    <!-- ========================================================= -->
+    <section id="stage1" class="stage stage-visible fixed inset-0 z-30 flex items-center justify-center p-5">
+        <div class="glass-card animate-float w-full max-w-md rounded-3xl p-8 sm:p-10 text-center relative">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-amber-300/15 border border-amber-200/30 mb-5 text-2xl">
+                ✨
+            </div>
+            <h1 class="font-serif-romantic text-4xl sm:text-5xl font-semibold text-amber-50 tracking-wide mb-3">
+                Hey Mimi ✨
+            </h1>
+            <p class="text-purple-100/90 text-base sm:text-lg leading-relaxed mb-8">
+                Do you have a second for a little surprise?
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 relative min-h-[56px]">
+                <button id="yesBtn"
+                        type="button"
+                        class="btn-rosegold text-white font-semibold px-8 py-3.5 rounded-full text-base tracking-wide w-full sm:w-auto cursor-pointer relative z-20">
+                    Yes, show me ✨
+                </button>
+                <button id="noBtn"
+                        type="button"
+                        class="bg-white/10 hover:bg-white/15 border border-white/20 text-purple-100 font-medium px-7 py-3.5 rounded-full text-base transition-all duration-200 w-full sm:w-auto cursor-pointer relative z-10">
+                    No
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 2: A SKY FULL OF REASONS (INTERACTIVE CONSTELLATION)-->
+    <!-- ========================================================= -->
+    <section id="stage2" class="stage stage-hidden hidden fixed inset-0 z-20 flex flex-col justify-between p-4 sm:p-6">
+        <!-- Top Header & Counter -->
+        <header class="text-center pt-12 sm:pt-6 z-30 pointer-events-none">
+            <h2 class="font-serif-romantic text-3xl sm:text-4xl font-semibold text-amber-50 tracking-wide drop-shadow">
+                Tap each glowing star, Mimi
+            </h2>
+            <div class="mt-2 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-xs sm:text-sm text-amber-200 font-medium">
+                <span>★</span>
+                <span id="starCounter">0 / 5</span>
+            </div>
+        </header>
+
+        <!-- Constellation Interactive Field -->
+        <div id="constellationField" class="relative w-full max-w-xl mx-auto flex-1 my-2 sm:my-4">
+            <!-- SVG Layer for Constellation Lines & Final Heart Outline -->
+            <svg id="constellationSvg" class="absolute inset-0 w-full h-full pointer-events-none overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <defs>
+                    <filter id="goldGlow" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur stdDeviation="1.2" result="blur" />
+                        <feMerge>
+                            <feMergeNode in="blur" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+                </defs>
+                <!-- Dynamic lines between stars will be injected here -->
+                <g id="linesGroup" filter="url(#goldGlow)"></g>
+                <!-- Subtle glowing heart outline revealed at 5/5 -->
+                <path id="heartOutline"
+                      d="M 50 82 C 28 66, 14 48, 22 30 C 28 16, 44 18, 50 32 C 56 18, 72 16, 78 30 C 86 48, 72 66, 50 82 Z"
+                      fill="none"
+                      stroke="rgba(253, 224, 71, 0.45)"
+                      stroke-width="0.6"
+                      stroke-dasharray="2 2"
+                      class="opacity-0 transition-opacity duration-1000"
+                      filter="url(#goldGlow)" />
+            </svg>
+
+            <!-- 5 Interactive Glowing Stars (Heart-like Constellation) -->
+            <!-- Coordinates in % match the SVG viewBox (0-100) -->
+            <div id="starsContainer" class="absolute inset-0 z-30"></div>
+        </div>
+
+        <!-- Bottom Floating Glassmorphic Message Card -->
+        <div class="w-full max-w-lg mx-auto pb-4 sm:pb-6 z-30 min-h-[124px] flex flex-col items-center justify-end gap-3">
+            <div id="reasonCard" class="glass-card rounded-2xl px-6 py-4 text-center w-full opacity-0 translate-y-3 transition-all duration-500 pointer-events-none">
+                <p id="reasonText" class="font-serif-romantic text-xl sm:text-2xl italic text-amber-50 leading-snug"></p>
+            </div>
+            <button id="toEnvelopeBtn"
+                    type="button"
+                    class="hidden btn-rosegold text-white font-semibold px-7 py-3.5 rounded-full text-sm sm:text-base tracking-wide cursor-pointer animate-bounce relative z-40">
+                A letter is waiting for you 💌
+            </button>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 3: WAX-SEALED ENVELOPE & LOVE LETTER                -->
+    <!-- ========================================================= -->
+    <section id="stage3" class="stage stage-hidden hidden fixed inset-0 z-20 overflow-y-auto flex flex-col items-center justify-center p-5 sm:p-8">
+
+        <!-- Envelope View -->
+        <div id="envelopeView" class="flex flex-col items-center justify-center text-center transition-all duration-700">
+            <div id="envelopeWrapper" class="envelope-wrapper animate-float mb-6">
+                <div class="envelope-body">
+                    <div class="envelope-flap-left"></div>
+                    <div class="envelope-flap-right"></div>
+                    <div class="envelope-flap-bottom"></div>
+                    <div class="envelope-flap-top"></div>
+                    <div class="wax-seal">
+                        <span class="font-serif-romantic text-2xl font-bold text-amber-100 drop-shadow">M</span>
+                    </div>
+                </div>
+            </div>
+            <p class="font-serif-romantic text-2xl sm:text-3xl text-amber-100 tracking-wide mb-1">
+                For you, Malak
+            </p>
+            <p class="text-purple-200/80 text-sm sm:text-base animate-pulse">
+                Tap to open your letter
+            </p>
+        </div>
+
+        <!-- Revealed Love Letter View -->
+        <div id="letterView" class="hidden w-full max-w-xl my-auto py-4">
+            <article class="stationery-paper animate-letter-reveal rounded-2xl sm:rounded-3xl p-7 sm:p-11 relative">
+                <!-- Decorative top flourish -->
+                <div class="text-center text-amber-700/60 text-xl mb-4">✦ ❦ ✦</div>
+
+                <h2 class="font-serif-romantic text-2xl sm:text-3xl font-bold text-rose-950 mb-6 leading-snug">
+                    To my favorite person, Malak,
+                </h2>
+
+                <div class="font-serif-romantic text-lg sm:text-xl text-stone-800 space-y-5 leading-relaxed">
+                    <p>
+                        I don't think I tell you enough just how much you mean to me. Being with you makes even the most ordinary days feel like something I want to remember forever.
+                    </p>
+                    <p>
+                        I love the way you laugh, the way you make everything feel lighter just by being around, and the way you’ve somehow become my favorite place to be. You are genuinely the best thing in my life, and I’m so lucky I get to love you.
+                    </p>
+                    <p>
+                        Just wanted to remind you today—and every day—how deeply, completely I love you, Mimi.
+                    </p>
+                </div>
+
+                <div class="mt-8 pt-5 border-t border-amber-900/15 flex items-center justify-between">
+                    <p class="font-serif-romantic text-2xl italic font-semibold text-rose-900">
+                        Always yours.
+                    </p>
+                    <span class="text-rose-700/70 text-xl">♥</span>
+                </div>
+            </article>
+
+            <!-- Replay Button -->
+            <div class="text-center mt-6">
+                <button id="replayBtn"
+                        class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-amber-100 text-sm font-medium backdrop-blur-md transition-all cursor-pointer">
+                    Watch again ✨
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        (function () {
+            /* =========================================================
+               1. CANVAS NIGHT SKY: TWINKLING STARS, SHOOTING STARS, SPARKLES
+               ========================================================= */
+            const canvas = document.getElementById('skyCanvas');
+            const ctx = canvas.getContext('2d');
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+
+            let bgStars = [];
+            let shootingStars = [];
+            let sparkles = [];
+
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+                initBgStars();
+            }
+
+            function initBgStars() {
+                const count = Math.min(160, Math.floor((width * height) / 7500));
+                bgStars = [];
+                for (let i = 0; i < count; i++) {
+                    bgStars.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        r: Math.random() * 1.5 + 0.4,
+                        baseAlpha: Math.random() * 0.65 + 0.2,
+                        speed: Math.random() * 0.02 + 0.006,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+
+            function spawnShootingStar() {
+                const startX = Math.random() * width * 0.8 + width * 0.1;
+                const startY = Math.random() * height * 0.35;
+                shootingStars.push({
+                    x: startX,
+                    y: startY,
+                    vx: -(Math.random() * 5 + 4),
+                    vy: Math.random() * 2.5 + 1.5,
+                    len: Math.random() * 70 + 50,
+                    alpha: 1,
+                    decay: 0.018
+                });
+            }
+
+            function createSparkleBurst(x, y, count = 26) {
+                const colors = ['#fde047', '#fef08a', '#f9a8d4', '#ffffff', '#fbbf24'];
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+                    const speed = Math.random() * 3.8 + 1.2;
+                    sparkles.push({
+                        x,
+                        y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        size: Math.random() * 2.8 + 1.2,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        alpha: 1,
+                        decay: Math.random() * 0.02 + 0.015
+                    });
+                }
+            }
+
+            function animateSky() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Draw twinkling background stars
+                for (let i = 0; i < bgStars.length; i++) {
+                    const s = bgStars[i];
+                    s.phase += s.speed;
+                    const alpha = s.baseAlpha + Math.sin(s.phase) * 0.3;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 250, 235, ${Math.max(0.05, Math.min(1, alpha))})`;
+                    ctx.fill();
+                }
+
+                // Occasionally spawn a gentle shooting star
+                if (Math.random() < 0.0045 && shootingStars.length < 2) {
+                    spawnShootingStar();
+                }
+
+                // Update & draw shooting stars
+                for (let i = shootingStars.length - 1; i >= 0; i--) {
+                    const st = shootingStars[i];
+                    st.x += st.vx;
+                    st.y += st.vy;
+                    st.alpha -= st.decay;
+
+                    if (st.alpha <= 0) {
+                        shootingStars.splice(i, 1);
+                        continue;
+                    }
+
+                    const grad = ctx.createLinearGradient(
+                        st.x, st.y,
+                        st.x - st.vx * (st.len / 6), st.y - st.vy * (st.len / 6)
+                    );
+                    grad.addColorStop(0, `rgba(255, 250, 220, ${st.alpha})`);
+                    grad.addColorStop(1, 'rgba(255, 250, 220, 0)');
+
+                    ctx.beginPath();
+                    ctx.moveTo(st.x, st.y);
+                    ctx.lineTo(st.x - st.vx * (st.len / 6), st.y - st.vy * (st.len / 6));
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 1.8;
+                    ctx.stroke();
+                }
+
+                // Update & draw sparkle particles
+                for (let i = sparkles.length - 1; i >= 0; i--) {
+                    const p = sparkles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vx *= 0.96;
+                    p.vy *= 0.96;
+                    p.alpha -= p.decay;
+
+                    if (p.alpha <= 0) {
+                        sparkles.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                requestAnimationFrame(animateSky);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+
+            /* =========================================================
+               1B. SELF-CONTAINED WEB AUDIO API ROMANTIC MUSIC & CHIMES
+               ========================================================= */
+            const musicToggleBtn = document.getElementById('musicToggleBtn');
+            const musicIcon = document.getElementById('musicIcon');
+            const musicLabel = document.getElementById('musicLabel');
+
+            let audioCtx = null;
+            let masterGain = null;
+            let delayNode = null;
+            let delayFeedback = null;
+            let isMusicPlaying = false;
+            let musicInterval = null;
+            let stepIndex = 0;
+
+            // Dreamy progression: Fmaj7 -> Em7 -> Dm7 -> Cmaj7 (warm lullaby frequencies in Hz)
+            const chords = [
+                { pad: [174.61, 220.00, 261.63, 329.63], arp: [349.23, 440.00, 523.25, 659.25, 523.25, 440.00] }, // Fmaj7
+                { pad: [164.81, 196.00, 246.94, 293.66], arp: [329.63, 392.00, 493.88, 587.33, 493.88, 392.00] }, // Em7
+                { pad: [146.83, 174.61, 220.00, 261.63], arp: [293.66, 349.23, 440.00, 523.25, 440.00, 349.23] }, // Dm7
+                { pad: [130.81, 164.81, 196.00, 246.94], arp: [261.63, 329.63, 392.00, 493.88, 392.00, 329.63] }  // Cmaj7
+            ];
+
+            // Ascending pentatonic chimes for the 5 stars (C5, D5, E5, G5, A5)
+            const starChimeNotes = [523.25, 587.33, 659.25, 783.99, 880.00];
+
+            function initAudio() {
+                if (audioCtx) return;
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+
+                audioCtx = new AudioContextClass();
+
+                // Master gain with smooth fade-in
+                masterGain = audioCtx.createGain();
+                masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                masterGain.connect(audioCtx.destination);
+
+                // Warm subtle echo/delay bus
+                delayNode = audioCtx.createDelay(1.0);
+                delayNode.delayTime.value = 0.42;
+
+                delayFeedback = audioCtx.createGain();
+                delayFeedback.gain.value = 0.32;
+
+                const delayFilter = audioCtx.createBiquadFilter();
+                delayFilter.type = 'lowpass';
+                delayFilter.frequency.value = 1800;
+
+                delayNode.connect(delayFilter);
+                delayFilter.connect(delayFeedback);
+                delayFeedback.connect(delayNode);
+                delayFilter.connect(masterGain);
+            }
+
+            function playPadChord(frequencies, duration = 4.6) {
+                if (!audioCtx || !isMusicPlaying) return;
+                const now = audioCtx.currentTime;
+
+                frequencies.forEach((freq) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    const filter = audioCtx.createBiquadFilter();
+
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(650, now);
+
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.linearRampToValueAtTime(0.032, now + 1.4);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(masterGain);
+
+                    osc.start(now);
+                    osc.stop(now + duration + 0.1);
+                });
+            }
+
+            function playMusicBoxNote(freq, volume = 0.055, duration = 2.2) {
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(volume, now + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                osc.connect(gain);
+                gain.connect(masterGain);
+                if (delayNode) gain.connect(delayNode);
+
+                osc.start(now);
+                osc.stop(now + duration + 0.05);
+            }
+
+            function playStarChime(index) {
+                initAudio();
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const note = starChimeNotes[index % starChimeNotes.length];
+                playMusicBoxNote(note, 0.11, 2.0);
+                // Soft octave shimmer
+                setTimeout(() => playMusicBoxNote(note * 2, 0.035, 1.4), 70);
+            }
+
+            function playMagicalSwell() {
+                initAudio();
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const notes = [523.25, 659.25, 783.99, 987.77, 1046.50];
+                notes.forEach((n, idx) => {
+                    setTimeout(() => playMusicBoxNote(n, 0.07, 2.6), idx * 110);
+                });
+            }
+
+            function startMusic() {
+                initAudio();
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                if (isMusicPlaying) return;
+
+                isMusicPlaying = true;
+                const now = audioCtx.currentTime;
+                masterGain.gain.cancelScheduledValues(now);
+                masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+                masterGain.gain.linearRampToValueAtTime(0.85, now + 1.8);
+
+                updateMusicUI();
+
+                // Run gentle arpeggio + pad loop
+                const tick = () => {
+                    if (!isMusicPlaying) return;
+                    const chordIdx = Math.floor(stepIndex / 6) % chords.length;
+                    const noteInChord = stepIndex % 6;
+                    const chord = chords[chordIdx];
+
+                    if (noteInChord === 0) {
+                        playPadChord(chord.pad, 4.8);
+                    }
+                    playMusicBoxNote(chord.arp[noteInChord], 0.048, 2.4);
+                    stepIndex++;
+                };
+
+                tick();
+                musicInterval = setInterval(tick, 750);
+            }
+
+            function stopMusic() {
+                if (!audioCtx || !isMusicPlaying) return;
+                isMusicPlaying = false;
+                clearInterval(musicInterval);
+                musicInterval = null;
+
+                const now = audioCtx.currentTime;
+                masterGain.gain.cancelScheduledValues(now);
+                masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+                masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.6);
+
+                updateMusicUI();
+            }
+
+            function updateMusicUI() {
+                if (isMusicPlaying) {
+                    musicIcon.textContent = '🎶';
+                    musicLabel.textContent = 'Music: On';
+                } else {
+                    musicIcon.textContent = '🔇';
+                    musicLabel.textContent = 'Music: Off';
+                }
+            }
+
+            musicToggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (isMusicPlaying) {
+                    stopMusic();
+                } else {
+                    startMusic();
+                }
+            });
+
+            /* =========================================================
+               2. STAGE MANAGEMENT (CLEAN HIDE SO NOTHING BLOCKS CLICKS)
+               ========================================================= */
+            const stage1 = document.getElementById('stage1');
+            const stage2 = document.getElementById('stage2');
+            const stage3 = document.getElementById('stage3');
+
+            function showStage(targetStage) {
+                [stage1, stage2, stage3].forEach((el) => {
+                    if (el === targetStage) {
+                        el.classList.remove('hidden');
+                        // Force reflow so transition animates smoothly
+                        void el.offsetWidth;
+                        el.classList.remove('stage-hidden');
+                        el.classList.add('stage-visible');
+                    } else {
+                        el.classList.remove('stage-visible');
+                        el.classList.add('stage-hidden');
+                        setTimeout(() => {
+                            if (el.classList.contains('stage-hidden')) {
+                                el.classList.add('hidden');
+                            }
+                        }, 680);
+                    }
+                });
+            }
+
+            /* =========================================================
+               3. STAGE 1: PLAYFUL DODGING "NO" BUTTON
+               ========================================================= */
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const noMessages = [
+                "Nice try, Mimi!",
+                "Too slow!",
+                "You know you want to...",
+                "Come on, please? 🥺"
+            ];
+            let noClickCount = 0;
+
+            function dodgeNoButton(e) {
+                if (e) e.preventDefault();
+                noBtn.textContent = noMessages[noClickCount % noMessages.length];
+                noClickCount++;
+
+                const btnRect = noBtn.getBoundingClientRect();
+                const maxOffsetX = Math.min(130, (window.innerWidth - btnRect.width) / 2 - 20);
+                const maxOffsetY = 90;
+
+                const randomX = (Math.random() * 2 - 1) * maxOffsetX;
+                const randomY = (Math.random() * 2 - 1) * maxOffsetY;
+
+                noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            }
+
+            noBtn.addEventListener('mouseenter', dodgeNoButton);
+            noBtn.addEventListener('touchstart', dodgeNoButton, { passive: false });
+            noBtn.addEventListener('click', dodgeNoButton);
+
+            yesBtn.addEventListener('click', (e) => {
+                startMusic();
+                createSparkleBurst(e.clientX || width / 2, e.clientY || height / 2, 32);
+                showStage(stage2);
+            });
+
+            /* =========================================================
+               4. STAGE 2: INTERACTIVE 5-STAR HEART CONSTELLATION
+               ========================================================= */
+            const starsData = [
+                {
+                    id: 0,
+                    x: 26, y: 30,
+                    reason: "Your laugh is my favorite sound in the entire world."
+                },
+                {
+                    id: 1,
+                    x: 50, y: 36,
+                    reason: "You turn the most ordinary moments into my favorite memories, Mimi."
+                },
+                {
+                    id: 2,
+                    x: 74, y: 30,
+                    reason: "I love how effortlessly you make everything feel warmer just by being there."
+                },
+                {
+                    id: 3,
+                    x: 68, y: 58,
+                    reason: "Every single day with you reminds me how lucky I am to have you, Malak."
+                },
+                {
+                    id: 4,
+                    x: 50, y: 78,
+                    reason: "I love you more than words could ever fit into a sky full of stars."
+                }
+            ];
+
+            const starsContainer = document.getElementById('starsContainer');
+            const linesGroup = document.getElementById('linesGroup');
+            const heartOutline = document.getElementById('heartOutline');
+            const starCounter = document.getElementById('starCounter');
+            const reasonCard = document.getElementById('reasonCard');
+            const reasonText = document.getElementById('reasonText');
+            const toEnvelopeBtn = document.getElementById('toEnvelopeBtn');
+
+            let litOrder = [];
+            let litSet = new Set();
+
+            function buildConstellation() {
+                starsContainer.innerHTML = '';
+                linesGroup.innerHTML = '';
+                heartOutline.classList.remove('opacity-100');
+                heartOutline.classList.add('opacity-0');
+                litOrder = [];
+                litSet.clear();
+                starCounter.textContent = '0 / 5';
+                reasonCard.classList.add('opacity-0', 'translate-y-3');
+                toEnvelopeBtn.classList.add('hidden');
+
+                starsData.forEach((star) => {
+                    const node = document.createElement('button');
+                    node.type = 'button';
+                    node.className = 'star-node p-3 focus:outline-none';
+                    node.style.left = `${star.x}%`;
+                    node.style.top = `${star.y}%`;
+                    node.setAttribute('aria-label', `Glowing star ${star.id + 1}`);
+
+                    node.innerHTML = `
+                        <span class="relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12">
+                            <span class="star-pulse-ring absolute inset-0 rounded-full bg-amber-300/35"></span>
+                            <svg class="star-core w-8 h-8 sm:w-9 sm:h-9 text-amber-200 transition-transform duration-300" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 1.5l2.7 6.8 7.3.6-5.5 4.8 1.7 7.1L12 17l-6.2 3.8 1.7-7.1L2 8.9l7.3-.6L12 1.5z"/>
+                            </svg>
+                        </span>
+                    `;
+
+                    node.addEventListener('click', () => handleStarTap(star, node));
+                    starsContainer.appendChild(node);
+                });
+            }
+
+            function drawConstellationLine(fromStar, toStar) {
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', fromStar.x);
+                line.setAttribute('y1', fromStar.y);
+                line.setAttribute('x2', toStar.x);
+                line.setAttribute('y2', toStar.y);
+                line.setAttribute('stroke', 'rgba(253, 224, 71, 0.72)');
+                line.setAttribute('stroke-width', '0.55');
+                line.setAttribute('stroke-linecap', 'round');
+                line.classList.add('constellation-line');
+                linesGroup.appendChild(line);
+
+                // Trigger CSS draw animation
+                requestAnimationFrame(() => {
+                    line.classList.add('drawn');
+                });
+            }
+
+            function handleStarTap(star, node) {
+                const rect = node.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                createSparkleBurst(centerX, centerY, 28);
+                playStarChime(litSet.has(star.id) ? star.id : litSet.size);
+
+                // Show reason message
+                reasonText.textContent = `“${star.reason}”`;
+                reasonCard.classList.remove('opacity-0', 'translate-y-3');
+
+                if (!litSet.has(star.id)) {
+                    litSet.add(star.id);
+                    node.classList.add('star-lit');
+
+                    if (litOrder.length > 0) {
+                        const prevStar = litOrder[litOrder.length - 1];
+                        drawConstellationLine(prevStar, star);
+                    }
+                    litOrder.push(star);
+                    starCounter.textContent = `${litSet.size} / 5`;
+
+                    // Complete the heart constellation when all 5 stars are lit
+                    if (litSet.size === 5) {
+                        drawConstellationLine(litOrder[4], litOrder[0]);
+                        setTimeout(() => {
+                            heartOutline.classList.remove('opacity-0');
+                            heartOutline.classList.add('opacity-100');
+                            toEnvelopeBtn.classList.remove('hidden');
+                            playMagicalSwell();
+                        }, 550);
+                    }
+                }
+            }
+
+            toEnvelopeBtn.addEventListener('click', () => {
+                createSparkleBurst(width / 2, height / 2, 36);
+                showStage(stage3);
+            });
+
+            /* =========================================================
+               5. STAGE 3: WAX-SEALED ENVELOPE & LOVE LETTER
+               ========================================================= */
+            const envelopeView = document.getElementById('envelopeView');
+            const envelopeWrapper = document.getElementById('envelopeWrapper');
+            const letterView = document.getElementById('letterView');
+            const replayBtn = document.getElementById('replayBtn');
+            let envelopeOpened = false;
+
+            envelopeWrapper.addEventListener('click', () => {
+                if (envelopeOpened) return;
+                envelopeOpened = true;
+                envelopeWrapper.classList.add('envelope-opened');
+                playMagicalSwell();
+
+                const rect = envelopeWrapper.getBoundingClientRect();
+                createSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 42);
+
+                setTimeout(() => {
+                    envelopeView.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+                    setTimeout(() => {
+                        envelopeView.classList.add('hidden');
+                        letterView.classList.remove('hidden');
+                    }, 500);
+                }, 700);
+            });
+
+            /* =========================================================
+               6. REPLAY EXPERIENCE
+               ========================================================= */
+            replayBtn.addEventListener('click', () => {
+                // Reset Stage 1
+                noBtn.style.transform = '';
+                noBtn.textContent = 'No';
+                noClickCount = 0;
+
+                // Reset Stage 2
+                buildConstellation();
+
+                // Reset Stage 3
+                envelopeOpened = false;
+                envelopeWrapper.classList.remove('envelope-opened');
+                envelopeView.classList.remove('hidden', 'opacity-0', 'scale-95', 'pointer-events-none');
+                letterView.classList.add('hidden');
+
+                showStage(stage1);
+            });
+
+            /* =========================================================
+               7. INITIALIZE ON WINDOW LOAD
+               ========================================================= */
+            window.onload = function () {
+                resizeCanvas();
+                buildConstellation();
+                animateSky();
+            };
+        })();
+    </script>
+</body>
+</html>
